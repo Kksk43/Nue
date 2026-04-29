@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "Nue"
+version = "0.1.0"
+description = "A unidentified species of bird-like creature living in the Linux system"
+readme = "README.md"
+requires-python = ">=3.9, <4.0"
+
+[tool.nonebot]
+adapters = [
+    {name = "OneBot V11", module_name = "nonebot.adapters.onebot.v11"}
+]
+plugins = ["nonebot_plugin_orm", "nonebot_plugin_htmlkit"]
+# plugin_dirs = []
+
+# [tool.setuptools.packages.find]
+# where = ["./local_packages"]
+# include = ["nonebot_plugin_dify*", "nonebot_plugin_dingzhen*", "nonebot_plugin_latex*"]
+# exclude = [...]
+
+# [[tool.uv.index]]
+# name = "tuna"
+# url = "https://pypi.tuna.tsinghua.edu.cn/simple/"

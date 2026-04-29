@@ -1,0 +1,52 @@
+services:
+  napcat:
+      environment:
+        - NAPCAT_UID=${NAPCAT_UID:-1000}
+        - NAPCAT_GID=${NAPCAT_GID:-1000}
+        - NAPCAT_GUI_PORT=${NAPCAT_GUI_PORT:-}
+        - NAPCAT_GUI_TOKEN=${NAPCAT_GUI_TOKEN:-}
+      ports:
+        - 127.0.0.1:4080:6099
+      container_name: napcat
+      restart: always
+      image: mlikiowa/napcat-docker:latest
+      volumes:
+        - ./wt/shared/Napcat/napcat/config:/app/napcat/config
+        - ./wt/shared/ntqq:/app/.config/QQ
+      networks:
+        - nue_network
+
+  db:
+    image: postgres:16
+    container_name: nue_db
+    environment:
+      TZ: Asia/Shanghai
+
+      POSTGRES_DB: nuedb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+    volumes:
+      - ./wt/runtime/postgresql/data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d nuedb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - nue_network
+
+  redis:
+    image: redis:7
+    container_name: nue_redis
+    environment:
+      TZ: Asia/Shanghai
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - ./wt/runtime/redis/data:/data
+    networks:
+      - nue_network
+
+networks:
+  nue_network:
+    driver: bridge
+    name: nue_network
